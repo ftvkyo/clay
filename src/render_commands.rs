@@ -65,6 +65,16 @@ pub struct Border {
     pub width: BorderWidth,
 }
 
+/// Represents a clip with orientation data.
+#[derive(Debug, Clone)]
+pub struct Clip {
+    /// True if the clip has horizontal layout
+    pub horizontal: bool,
+    /// True if the clip has vertical layout
+    pub vertical: bool,
+}
+
+
 /// Represents an image with defined dimensions and data.
 #[derive(Debug, Clone)]
 pub struct Image<'a, ImageElementData> {
@@ -154,6 +164,15 @@ impl From<Clay_BorderRenderData> for Border {
     }
 }
 
+impl From<Clay_ClipRenderData> for Clip {
+    fn from(value: Clay_ClipRenderData) -> Self {
+        Self {
+            horizontal: value.horizontal,
+            vertical: value.vertical,
+        }
+    }
+}
+
 impl<CustomElementData> Custom<'_, CustomElementData> {
     pub(crate) unsafe fn from_clay_custom_element_data(value: Clay_CustomRenderData) -> Self {
         Self {
@@ -171,7 +190,7 @@ pub enum RenderCommandConfig<'a, ImageElementData, CustomElementData> {
     Border(Border),
     Text(Text<'a>),
     Image(Image<'a, ImageElementData>),
-    ScissorStart(),
+    ScissorStart(Clip),
     ScissorEnd(),
     Custom(Custom<'a, CustomElementData>),
 }
@@ -195,7 +214,9 @@ impl<ImageElementData, CustomElementData>
             Clay_RenderCommandType_CLAY_RENDER_COMMAND_TYPE_IMAGE => {
                 Self::Image(unsafe { Image::from_clay_image_render_data(value.renderData.image) })
             }
-            Clay_RenderCommandType_CLAY_RENDER_COMMAND_TYPE_SCISSOR_START => Self::ScissorStart(),
+            Clay_RenderCommandType_CLAY_RENDER_COMMAND_TYPE_SCISSOR_START => {
+                Self::ScissorStart(Clip::from(*unsafe {&value.renderData.clip}))
+            }
             Clay_RenderCommandType_CLAY_RENDER_COMMAND_TYPE_SCISSOR_END => Self::ScissorEnd(),
             Clay_RenderCommandType_CLAY_RENDER_COMMAND_TYPE_CUSTOM => Self::Custom(unsafe {
                 Custom::from_clay_custom_element_data(value.renderData.custom)

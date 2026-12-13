@@ -163,6 +163,16 @@ pub enum FloatingAttachToElement {
     Root = Clay_FloatingAttachToElement_CLAY_ATTACH_TO_ROOT,
 }
 
+/// Defines how a floating element is clipped.
+#[derive(Debug, Clone)]
+#[repr(u8)]
+pub enum FloatingClipTo {
+    /// No clipping
+    None = Clay_FloatingClipToElement_CLAY_CLIP_TO_NONE,
+    /// Clips using the parent element
+    AttachedToParent = Clay_FloatingClipToElement_CLAY_CLIP_TO_ATTACHED_PARENT,
+}
+
 /// Builder for configuring floating element properties in a `Declaration`.
 pub struct FloatingBuilder<
     'declaration,
@@ -240,6 +250,12 @@ impl<'declaration, 'render, ImageElementData: 'render, CustomElementData: 'rende
     #[inline]
     pub fn pointer_capture_mode(&mut self, mode: PointerCaptureMode) -> &mut Self {
         self.parent.inner.floating.pointerCaptureMode = mode as _;
+        self
+    }
+
+    #[inline]
+    pub fn clip_to(&mut self, mode: FloatingClipTo) -> &mut Self {
+        self.parent.inner.floating.clipTo = mode as _;
         self
     }
 

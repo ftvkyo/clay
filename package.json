@@ -1,0 +1,16 @@
+{
+  "name": "rust_clay",
+  "version": "0.1.0",
+  "description": "Rust clay js files",
+  "license": "MIT",
+  "files": [
+    "js/"
+  ],
+  "exports": {
+    "./assets/*": "./js/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

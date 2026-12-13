@@ -138,6 +138,12 @@ impl Alignment {
     pub fn new(x: LayoutAlignmentX, y: LayoutAlignmentY) -> Self {
         Self { x, y }
     }
+
+    /// Aligns the children at the center both vertically and horizontally
+    pub fn center() -> Self {
+        Self { x: LayoutAlignmentX::Center, y: LayoutAlignmentY::Center }
+    }
+   
 }
 
 /// Defines the layout direction for arranging child elements.

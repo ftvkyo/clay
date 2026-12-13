@@ -1,3 +1,5 @@
+use std::fs;
+
 fn main() {
     let target_os = std::env::var("CARGO_CFG_TARGET_OS").unwrap();
 
@@ -16,4 +18,11 @@ fn main() {
             .warnings(false)
             .compile("clay");
     }
+
+    let target_dir = std::env::var("OUT_DIR").unwrap(); 
+
+
+
+    fs::copy("js/html_renderer.js", format!("{}/html_renderer.js", target_dir)).unwrap();
+
 }

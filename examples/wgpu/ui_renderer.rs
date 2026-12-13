@@ -841,7 +841,7 @@ impl UIState {
                         depth,
                     );
                 }
-                clay_layout::render_commands::RenderCommandConfig::ScissorStart() => {
+                clay_layout::render_commands::RenderCommandConfig::ScissorStart(_) => {
                     scissor_position.x = command.bounding_box.x;
                     scissor_position.y = command.bounding_box.y;
                     scissor_bounds.x = command.bounding_box.width;

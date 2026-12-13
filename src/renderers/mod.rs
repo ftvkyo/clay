@@ -7,3 +7,6 @@ pub use raylib::clay_raylib_render;
 pub mod skia;
 #[cfg(feature = "skia-renderer")]
 pub use skia::clay_skia_render;
+
+#[cfg(feature = "html-renderer")]
+pub mod html;

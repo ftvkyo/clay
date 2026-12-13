@@ -1,0 +1,17 @@
+{
+ "compileOnSave": false,
+ "include": ["./ts_src/html_renderer.ts"],
+ "compilerOptions": {
+  "outDir": "./js",
+  "rootDir": "./ts_src",
+  "sourceMap": true,
+  "declaration": true,
+  "module": "es2015",
+  "emitDecoratorMetadata": true,
+  "experimentalDecorators": true,
+  "lib": [
+    "es2015",
+    "dom"
+  ]
+ }
+}
